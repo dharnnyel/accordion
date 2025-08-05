@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@theme {
+	--color-background: hsl(var(--background));
+	--color-text: hsl(var(--text));
+	--color-heading: hsla(var(--heading));
+	--color-border: hsl(var(--border));
+}
+
+@layer base {
+	:root {
+		--background: 0, 0%, 100%;
+		--text: 0, 0%, 0%;
+		--heading: 274, 100%, 49%;
+		--border: 0, 0%, 0%;
+	}
+
+	.dark {
+		--background: 0, 0%, 0%;
+		--text: 0, 0%, 100%;
+		--heading: 209, 100%, 49%;
+		--border: 0, 0%, 50%;
+		--bod: hsla(281, 100%, 50%, 0.663);
+	}
+
+	body {
+		@apply bg-background text-text transition-all duration-300;
+	}
+}
+
+@utility container {
+	margin-inline: auto;
+	padding-inline: 2rem;
+
+	@media (min-width: 640px) {
+		max-width: 640px;
+	}
+	@media (min-width: 768px) {
+		max-width: 768px;
+	}
+	@media (min-width: 1024px) {
+		max-width: 1024px;
+	}
+	@media (min-width: 1280px) {
+		max-width: 1280px;
+	}
+	@media (min-width: 1400px) {
+		max-width: 1440px;
+	}
+}
